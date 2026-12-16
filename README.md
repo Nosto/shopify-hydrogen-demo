@@ -9,12 +9,17 @@
 To integrate Nosto checkout extensions without using the pixel, it is necessary to track the cart token as soon as a product is added to the cart. This can be achieved on the frontend using `useEffect` in React:
 
 ```javascript
+import {useCart} from '~/lib/cart';
+
+// Inside PageLayout
+const cartId = useCart((state) => state.data.id);
+
 useEffect(() => {
-  checkTokenToCustomer(cart?._data?.id, header?.shop?.id);
-}, [cart?._data?.id]);
+  void checkTokenToCustomer(cartId, header?.shop?.id);
+}, [cartId]);
 ```
 
-- `cart?._data?.id` represents the cart token.
+- `cartId` is the Shopify cart ID. Keep the full ID for Shopify Cart API calls. Send only the token to Nosto. The helper removes the Shopify prefix and the query string containing the secret key, including when the question mark is encoded as `%3F`.
 - `header?.shop?.id` represents the shop ID. If you want to use this on markets, you also need to get the market and locale information. The format should be: shopify-{shop_id}-{market_id}-{locale}.
 
 ### Updating the Cart Token with the Session ID
@@ -28,7 +33,9 @@ export async function checkTokenToCustomer(
   providedCustomerId,
 ) {
   let customerId = providedCustomerId || getCookie('2c.cId');
-  const cartToken = cartIdGid?.replace('gid://shopify/Cart/', '');
+  const cartToken = cartIdGid
+    ?.replace('gid://shopify/Cart/', '')
+    .split(/\?|%3F/i)[0];
   //For market shopId should be different and should contain market and locale info mentioned below
   const shopId = shopIdGid?.replace('gid://shopify/Shop/', 'shopify-');
 

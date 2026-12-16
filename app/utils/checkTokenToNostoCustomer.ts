@@ -7,7 +7,9 @@ export async function checkTokenToCustomer(
   if (!customerId) {
     customerId = getCookie('2c.cId');
   }
-  const cartToken = cartIdGid?.replace('gid://shopify/Cart/', '');
+  const cartToken = cartIdGid
+    ?.replace('gid://shopify/Cart/', '')
+    .split(/\?|%3F/i)[0];
   const shopId = shopIdGid?.replace('gid://shopify/Shop/', 'shopify-');
 
   if (!customerId || !cartToken || !shopId) {
