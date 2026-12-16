@@ -6,9 +6,12 @@
 
 ## Using Nosto Checkout Extensions Without Pixel
 
-To link a cart to a Nosto session without the pixel, call `checkTokenToCustomer` when the cart ID changes.
+To integrate Nosto checkout extensions without using the pixel, it is necessary to track the cart token as soon as a product is added to the cart. This can be achieved on the frontend using `useEffect` in React:
 
 ```javascript
+import {useCart} from '~/lib/cart';
+
+// Inside PageLayout
 const cartId = useCart((state) => state.data.id);
 
 useEffect(() => {
