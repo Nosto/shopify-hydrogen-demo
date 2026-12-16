@@ -8,6 +8,7 @@
     "dev": "hydrogen skills check --mode=warn && vite dev",
     "dev:https": "hydrogen skills check --mode=warn && vite dev",
     "build": "react-router build",
+    "test": "node --experimental-strip-types --test",
     "preview": "react-router build && vite preview",
     "deploy": "shopify hydrogen deploy --assets-dir dist/client --worker-dir dist/server",
     "typecheck": "react-router typegen && tsc && hydrogen gql check --fail-on-warn"
